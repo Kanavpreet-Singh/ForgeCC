@@ -21,6 +21,8 @@ add_library(forgecore STATIC
     optimizer/cse.cpp
     optimizer/algebraic.cpp
     optimizer/pass_manager.cpp
+    backend/machine.cpp
+    backend/isel.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
