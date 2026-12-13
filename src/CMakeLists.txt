@@ -23,6 +23,10 @@ add_library(forgecore STATIC
     optimizer/pass_manager.cpp
     backend/machine.cpp
     backend/isel.cpp
+    backend/liveness.cpp
+    backend/linear_scan.cpp
+    backend/graph_coloring.cpp
+    backend/regalloc.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
