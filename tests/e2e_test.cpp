@@ -1,4 +1,5 @@
 // End to end: compile real programs, run them and compare what they print.
+#include <algorithm>
 #include <gtest/gtest.h>
 #include <sys/wait.h>
 #include <unistd.h>
