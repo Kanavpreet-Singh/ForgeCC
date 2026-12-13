@@ -1,6 +1,7 @@
 add_library(forgecore STATIC
     support/source.cpp
     support/diagnostics.cpp
+    support/suggest.cpp
     lexer/token.cpp
     lexer/lexer.cpp
     ast/type.cpp
