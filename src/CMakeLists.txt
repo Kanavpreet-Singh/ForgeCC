@@ -27,6 +27,8 @@ add_library(forgecore STATIC
     backend/linear_scan.cpp
     backend/graph_coloring.cpp
     backend/regalloc.cpp
+    backend/emitter.cpp
+    backend/codegen.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
