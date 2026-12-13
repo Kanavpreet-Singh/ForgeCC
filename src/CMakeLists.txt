@@ -15,6 +15,7 @@ add_library(forgecore STATIC
     optimizer/utils.cpp
     optimizer/mem2reg.cpp
     optimizer/constant_folding.cpp
+    optimizer/dce.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
