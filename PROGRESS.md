@@ -7,8 +7,8 @@ Only items that build and have passing tests are marked done.
 - [x] Language specification and design notes
 
 ## Phase 2: Frontend
-- [ ] Source manager and diagnostics
-- [ ] Lexer
+- [x] Source manager and diagnostics
+- [x] Lexer
 - [ ] AST and parser
 - [ ] Semantic analysis
 

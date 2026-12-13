@@ -47,7 +47,7 @@ flowchart LR
 | Component | State |
 |---|---|
 | Source management and diagnostics | Done |
-| Lexer | Planned |
+| Lexer | Done |
 | Parser and AST | Planned |
 | Semantic analysis | Planned |
 | IR, CFG, SSA, verifier | Planned |
