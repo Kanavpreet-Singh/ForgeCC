@@ -97,6 +97,39 @@ bool strength_reduce(Instr& in) {
     return false;
 }
 
+/// Signed division and remainder by 2^k without `idiv`. An arithmetic shift
+/// rounds towards minus infinity, so negative dividends are first biased by
+/// 2^k - 1 to round towards zero. Appends the helper instructions to `out` and
+/// turns `in` into the final one.
+bool reduce_division(ir::Function& fn, Instr& in, std::vector<Instr>& out) {
+    if ((in.op != Opcode::Div && in.op != Opcode::Rem) || !in.args[1].is_int()) return false;
+    const std::int64_t divisor = in.args[1].i;
+    if (divisor <= 1 || !std::has_single_bit(static_cast<std::uint64_t>(divisor))) return false;
+
+    const Value x = in.args[0];
+    const auto emit = [&](Opcode op, Value a, Value b) {
+        Instr helper;
+        helper.op = op;
+        helper.type = Type::I64;
+        helper.dest = fn.new_reg();
+        helper.args = {a, b};
+        out.push_back(helper);
+        return helper.result();
+    };
+    const Value sign = emit(Opcode::Shr, x, Value::int_const(63));
+    const Value bias = emit(Opcode::And, sign, Value::int_const(divisor - 1));
+    const Value biased = emit(Opcode::Add, x, bias);
+    if (in.op == Opcode::Div) {
+        in.op = Opcode::Shr;
+        in.args = {biased, Value::int_const(std::countr_zero(static_cast<std::uint64_t>(divisor)))};
+    } else {
+        const Value truncated = emit(Opcode::And, biased, Value::int_const(-divisor));
+        in.op = Opcode::Sub;
+        in.args = {x, truncated};
+    }
+    return true;
+}
+
 }  // namespace
 
 bool algebraic_simplification(ir::Function& fn) {
@@ -126,6 +159,7 @@ bool algebraic_simplification(ir::Function& fn) {
                     negations[in.dest] = {in.op, in.args[0]};
                 }
                 changed = strength_reduce(in) || changed;
+                changed = reduce_division(fn, in, kept) || changed;
             }
             kept.push_back(std::move(in));
         }

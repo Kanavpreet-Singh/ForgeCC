@@ -144,7 +144,7 @@ private:
     std::string integer(int depth) {
         if (depth <= 0 || pick(3) == 0) return pick(3) == 0 ? constant() : variable();
         static const char* const operators[] = {"+", "-", "*", "&", "|", "^", "<<", ">>"};
-        switch (pick(12)) {
+        switch (pick(14)) {
             case 0:  // A divisor that is never 0 or -1.
                 return "(" + integer(depth - 1) + " / ((" + integer(depth - 1) + " & 15) + 1))";
             case 1: return "(" + integer(depth - 1) + " % ((" + integer(depth - 1) + " & 15) + 1))";
@@ -154,6 +154,8 @@ private:
             case 4: return "arr[" + integer(depth - 1) + " & 7]";
             case 5: return "(-" + integer(depth - 1) + ")";
             case 6: return "(" + floating(depth - 1) + " as i64)";
+            case 7: return "(" + integer(depth - 1) + " / " + num(1 << pick(12)) + ")";
+            case 8: return "(" + integer(depth - 1) + " % " + num(1 << pick(12)) + ")";
             default:
                 return "(" + integer(depth - 1) + " " + operators[pick(8)] + " " + integer(depth - 1) + ")";
         }

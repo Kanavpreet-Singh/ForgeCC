@@ -33,6 +33,12 @@ fn main() -> i64 {
     print(fid(3.9) as i64);
     print(fid(-3.9) as i64);
     print(fid(1e300) as i64);
+    // Division by a power of two rounds towards zero for negative values too.
+    print(id(-17) / 8);
+    print(id(-17) % 8);
+    print(id(17) / 8);
+    print(id(-16) % 8);
+    print(id(-9223372036854775808) / 4);
     print(a as f64 / 2.0);
     print((a > 0) as i64 + 1);
     0
