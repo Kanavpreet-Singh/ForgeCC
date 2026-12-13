@@ -20,6 +20,7 @@ add_library(forgecore STATIC
     optimizer/constant_propagation.cpp
     optimizer/cse.cpp
     optimizer/algebraic.cpp
+    optimizer/pass_manager.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
