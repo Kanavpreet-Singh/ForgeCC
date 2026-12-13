@@ -1,0 +1,33 @@
+# Progress
+
+Only items that build and have passing tests are marked done.
+
+## Phase 1: Foundation
+- [x] Repository layout, CMake, CI, development container
+- [x] Language specification and design notes
+
+## Phase 2: Frontend
+- [ ] Source manager and diagnostics
+- [ ] Lexer
+- [ ] AST and parser
+- [ ] Semantic analysis
+
+## Phase 3: IR and optimization
+- [ ] IR, CFG, verifier
+- [ ] SSA construction
+- [ ] Optimization passes and `-O0/-O1/-O2`
+
+## Phase 4: Backend
+- [ ] Instruction selection
+- [ ] Liveness, linear scan, spilling
+- [ ] Graph-colouring allocator
+- [ ] Assembly emission and CLI
+- [ ] End-to-end tests
+
+## Phase 8: Benchmarks and documentation
+- [ ] Comparison against GCC and Clang
+- [ ] Architecture documentation
+
+## Later milestones
+- [ ] Pointers
+- [ ] Structs
