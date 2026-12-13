@@ -1,0 +1,24 @@
+// Every ordered comparison with NaN is false, and `!=` is true.
+fn check(x: f64, y: f64) {
+    print(x == y);
+    print(x != y);
+    print(x < y);
+    print(x <= y);
+    print(x > y);
+    print(x >= y);
+    if x == y { print(1); } else { print(0); }
+    if x != y { print(1); } else { print(0); }
+    if x < y { print(1); } else { print(0); }
+    if x >= y { print(1); } else { print(0); }
+}
+
+fn zero() -> f64 { 0.0 }
+
+fn main() -> i64 {
+    let nan = zero() / zero();
+    print(nan);
+    check(nan, 1.0);
+    check(2.0, 2.0);
+    check(1.0, 2.0);
+    0
+}

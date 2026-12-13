@@ -1,0 +1,16 @@
+fn main() -> i64 {
+    let mut composite = [false; 10000];
+    let mut count = 0;
+    for i in 2..10000 {
+        if !composite[i] {
+            count += 1;
+            let mut j = i * i;
+            while j < 10000 {
+                composite[j] = true;
+                j += i;
+            }
+        }
+    }
+    print(count);
+    count % 256
+}

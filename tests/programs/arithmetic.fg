@@ -1,0 +1,39 @@
+fn id(x: i64) -> i64 { x }
+fn fid(x: f64) -> f64 { x }
+
+fn main() -> i64 {
+    let a = id(17);
+    let b = id(-5);
+    print(a + b);
+    print(a - b);
+    print(a * b);
+    print(a / b);
+    print(a % b);
+    print(b / 2);
+    print(b % 2);
+    print(-a);
+    print(a & b);
+    print(a | b);
+    print(a ^ b);
+    print(a << id(3));
+    print(b >> id(1));
+    print(a << id(67));
+    print(a * 1024);
+    print(id(9223372036854775807) + 1);
+    print(id(-9223372036854775808) - 1);
+    print(-id(-9223372036854775808));
+    print(id(1000000000000) * 1000);
+    print(a < b);
+    print(a >= 17);
+    print(!(a == 17) || a != 16 && b <= -5);
+    print(fid(1.5) + 2.25);
+    print(fid(10.0) / 4.0);
+    print(-fid(0.0));
+    print(fid(1.0) / 0.0);
+    print(fid(3.9) as i64);
+    print(fid(-3.9) as i64);
+    print(fid(1e300) as i64);
+    print(a as f64 / 2.0);
+    print((a > 0) as i64 + 1);
+    0
+}

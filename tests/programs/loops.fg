@@ -1,0 +1,28 @@
+fn main() -> i64 {
+    let mut total = 0;
+    for i in 0..100 {
+        if i % 7 == 0 { continue; }
+        if i > 50 { break; }
+        total += i;
+    }
+    print(total);
+
+    let mut n = 27;
+    let mut steps = 0;
+    while n != 1 {
+        n = if n % 2 == 0 { n / 2 } else { 3 * n + 1 };
+        steps += 1;
+    }
+    print(steps);
+
+    for i in 5..5 { print(i); }
+    let mut pairs = 0;
+    for i in 0..10 {
+        for j in 0..10 {
+            if j > i { break; }
+            pairs += 1;
+        }
+    }
+    print(pairs);
+    0
+}

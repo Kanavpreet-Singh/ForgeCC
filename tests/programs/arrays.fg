@@ -1,0 +1,41 @@
+fn sort(mut a: [i64; 32]) {
+    for i in 0..32 {
+        for j in 0..31 - i {
+            if a[j] > a[j + 1] {
+                let t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+        }
+    }
+}
+
+fn sum(a: [i64; 32]) -> i64 {
+    let mut s = 0;
+    for i in 0..32 { s += a[i]; }
+    s
+}
+
+fn main() -> i64 {
+    let mut data = [0; 32];
+    let mut seed = 12345;
+    for i in 0..32 {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        data[i] = seed % 1000;
+    }
+    print(sum(data));
+    sort(data);
+    print(data[0]);
+    print(data[31]);
+    print(sum(data));
+    let mut sorted = true;
+    for i in 1..32 { sorted = sorted && data[i - 1] <= data[i]; }
+    print(sorted);
+
+    let mut grid = [1.5, 2.5, 3.5];
+    grid[1] *= 4.0;
+    print(grid[0] + grid[1] + grid[2]);
+    let big = [7; 100];
+    print(big[0] + big[99]);
+    0
+}

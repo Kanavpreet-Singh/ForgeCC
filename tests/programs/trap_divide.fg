@@ -1,0 +1,6 @@
+fn div(a: i64, b: i64) -> i64 { a / b }
+fn main() -> i64 {
+    print(div(7, 2));
+    print(div(1, 0));
+    0
+}
