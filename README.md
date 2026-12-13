@@ -50,8 +50,8 @@ flowchart LR
 | Lexer | Done |
 | Parser and AST (with error recovery) | Done |
 | Semantic analysis (types, scopes, mutability, missing returns) | Done |
-| IR, CFG, SSA, verifier | Planned |
-| Optimization passes (`-O1`, `-O2`) | Planned |
+| IR, CFG, SSA, verifier | Done |
+| Optimization passes (`-O1`, `-O2`) | Done |
 | x86-64 backend | Planned |
 | Register allocation (linear scan, graph colouring) | Planned |
 | `forge` command-line driver | Planned |

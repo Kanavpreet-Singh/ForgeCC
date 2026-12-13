@@ -14,8 +14,8 @@ Only items that build and have passing tests are marked done.
 
 ## Phase 3: IR and optimization
 - [x] IR, CFG, verifier
-- [ ] SSA construction
-- [ ] Optimization passes and `-O0/-O1/-O2`
+- [x] SSA construction
+- [x] Optimization passes and `-O0/-O1/-O2` pipelines
 
 ## Phase 4: Backend
 - [ ] Instruction selection
