@@ -10,6 +10,8 @@ add_library(forgecore STATIC
     semantic/analyzer.cpp
     ir/ir.cpp
     ir/analysis.cpp
+    ir/verifier.cpp
+    ir/irgen.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
