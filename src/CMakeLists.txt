@@ -12,6 +12,8 @@ add_library(forgecore STATIC
     ir/analysis.cpp
     ir/verifier.cpp
     ir/irgen.cpp
+    optimizer/utils.cpp
+    optimizer/mem2reg.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
