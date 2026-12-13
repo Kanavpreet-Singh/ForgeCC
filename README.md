@@ -49,7 +49,7 @@ flowchart LR
 | Source management and diagnostics | Done |
 | Lexer | Done |
 | Parser and AST (with error recovery) | Done |
-| Semantic analysis | Planned |
+| Semantic analysis (types, scopes, mutability, missing returns) | Done |
 | IR, CFG, SSA, verifier | Planned |
 | Optimization passes (`-O1`, `-O2`) | Planned |
 | x86-64 backend | Planned |

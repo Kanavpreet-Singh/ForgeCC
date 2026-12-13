@@ -10,7 +10,7 @@ Only items that build and have passing tests are marked done.
 - [x] Source manager and diagnostics
 - [x] Lexer
 - [x] AST and parser
-- [ ] Semantic analysis
+- [x] Semantic analysis
 
 ## Phase 3: IR and optimization
 - [ ] IR, CFG, verifier
