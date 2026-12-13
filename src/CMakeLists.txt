@@ -8,6 +8,8 @@ add_library(forgecore STATIC
     ast/dump.cpp
     parser/parser.cpp
     semantic/analyzer.cpp
+    ir/ir.cpp
+    ir/analysis.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)
