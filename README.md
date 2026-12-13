@@ -48,7 +48,7 @@ flowchart LR
 |---|---|
 | Source management and diagnostics | Done |
 | Lexer | Done |
-| Parser and AST | Planned |
+| Parser and AST (with error recovery) | Done |
 | Semantic analysis | Planned |
 | IR, CFG, SSA, verifier | Planned |
 | Optimization passes (`-O1`, `-O2`) | Planned |

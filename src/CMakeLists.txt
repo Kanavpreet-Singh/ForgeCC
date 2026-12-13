@@ -5,6 +5,7 @@ add_library(forgecore STATIC
     lexer/lexer.cpp
     ast/type.cpp
     ast/dump.cpp
+    parser/parser.cpp
 )
 target_include_directories(forgecore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(forgecore PUBLIC forge_options)

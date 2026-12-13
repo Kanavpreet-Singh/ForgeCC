@@ -9,7 +9,7 @@ Only items that build and have passing tests are marked done.
 ## Phase 2: Frontend
 - [x] Source manager and diagnostics
 - [x] Lexer
-- [ ] AST and parser
+- [x] AST and parser
 - [ ] Semantic analysis
 
 ## Phase 3: IR and optimization
