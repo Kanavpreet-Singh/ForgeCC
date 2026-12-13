@@ -1,0 +1,20 @@
+fn multiply(a: [f64; 40000], b: [f64; 40000], mut c: [f64; 40000]) {
+    for i in 0..200 {
+        for j in 0..200 {
+            let mut sum = 0.0;
+            for k in 0..200 { sum += a[i * 200 + k] * b[k * 200 + j]; }
+            c[i * 200 + j] = sum;
+        }
+    }
+}
+fn main() -> i64 {
+    let mut a = [0.0; 40000];
+    let mut b = [0.0; 40000];
+    let mut c = [0.0; 40000];
+    for i in 0..40000 { a[i] = (i % 100) as f64; b[i] = (i % 7) as f64; }
+    multiply(a, b, c);
+    let mut trace = 0.0;
+    for i in 0..200 { trace += c[i * 200 + i]; }
+    print(trace);
+    0
+}

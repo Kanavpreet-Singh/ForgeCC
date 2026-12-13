@@ -1,0 +1,42 @@
+fn main() -> i64 {
+    let mut v0 = 1;
+    let mut v1 = 2;
+    let mut v2 = 3;
+    let mut v3 = 4;
+    let mut v4 = 5;
+    let mut v5 = 6;
+    let mut v6 = 7;
+    let mut v7 = 8;
+    let mut v8 = 9;
+    let mut v9 = 10;
+    let mut v10 = 11;
+    let mut v11 = 12;
+    let mut v12 = 13;
+    let mut v13 = 14;
+    let mut v14 = 15;
+    let mut v15 = 16;
+    let mut v16 = 17;
+    let mut v17 = 18;
+    for round in 0..3000000 {
+        v0 = v0 + (v1 ^ v7) + round;
+        v1 = v1 + (v2 ^ v8) + round;
+        v2 = v2 + (v3 ^ v9) + round;
+        v3 = v3 + (v4 ^ v10) + round;
+        v4 = v4 + (v5 ^ v11) + round;
+        v5 = v5 + (v6 ^ v12) + round;
+        v6 = v6 + (v7 ^ v13) + round;
+        v7 = v7 + (v8 ^ v14) + round;
+        v8 = v8 + (v9 ^ v15) + round;
+        v9 = v9 + (v10 ^ v16) + round;
+        v10 = v10 + (v11 ^ v17) + round;
+        v11 = v11 + (v12 ^ v0) + round;
+        v12 = v12 + (v13 ^ v1) + round;
+        v13 = v13 + (v14 ^ v2) + round;
+        v14 = v14 + (v15 ^ v3) + round;
+        v15 = v15 + (v16 ^ v4) + round;
+        v16 = v16 + (v17 ^ v5) + round;
+        v17 = v17 + (v0 ^ v6) + round;
+    }
+    print(v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16 + v17);
+    0
+}

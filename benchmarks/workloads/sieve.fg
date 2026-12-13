@@ -1,0 +1,15 @@
+fn main() -> i64 {
+    let mut total = 0;
+    for round in 0..40 {
+        let mut composite = [false; 200000];
+        for i in 2..200000 {
+            if !composite[i] {
+                total += 1;
+                let mut j = i * i;
+                while j < 200000 { composite[j] = true; j += i; }
+            }
+        }
+    }
+    print(total);
+    0
+}
