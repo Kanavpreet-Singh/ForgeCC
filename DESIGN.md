@@ -19,3 +19,12 @@ Linear scan is the default. Graph colouring (Chaitin-Briggs) is selectable, so t
 
 ## D6. Diagnostics carry byte spans
 Every token, AST node and IR instruction that can fail keeps a `SourceSpan`. Line and column are computed only when a diagnostic is rendered.
+
+## D7. Machine IR stays close to two-address x86
+Instruction selection emits x86 operations on virtual registers, with fixed registers (`idiv`, shifts, calls) written as physical ones. Liveness treats both alike, so neither allocator needs special cases for constraints.
+
+## D8. Reserved scratch registers for spills
+`r10`, `r11`, `xmm14` and `xmm15` are never allocated. Spilled values are moved through them, so allocation never has to run a second time. The cost is two fewer registers of each class.
+
+## D9. Division by powers of two at -O2
+Added after benchmarking showed `forge -O2` behind `gcc -O0` on a division-heavy loop. Signed division needs a bias before the shift so that it rounds towards zero.
