@@ -2,7 +2,7 @@
 
 Forge is a small, statically typed, compiled language. Source files use the `.fg` extension.
 
-This document is the specification the compiler is tested against. Implementation status is tracked in [PROGRESS.md](../PROGRESS.md).
+This document is the specification the compiler is tested against.
 
 ## Grammar
 
@@ -51,8 +51,9 @@ place       = IDENT { "[" expression "]" } ;
 - A function body's tail expression is its return value.
 - `i64` arithmetic wraps on overflow (two's complement). Shift counts are taken modulo 64. `>>` is arithmetic.
 - Integer division or remainder by zero, `i64::MIN / -1`, and out-of-bounds array indexing terminate the program with a runtime error (exit status 101).
-- `f64` follows IEEE 754.
-- Arrays have a fixed length known at compile time. `[v; N]` repeats a value and `[a, b, c]` lists elements. An array *parameter* refers to the caller's array; writing through it requires the parameter to be `mut`, and the argument must be a mutable variable. Functions cannot return arrays.
+- `f64` follows IEEE 754. `as i64` truncates towards zero; NaN and out-of-range values give `i64::MIN`.
+- Array elements are scalars. Arrays cannot be copied, assigned as a whole or returned.
+- Arrays have a fixed length known at compile time. `[v; N]` repeats a value and `[a, b, c]` lists elements. An array *parameter* refers to the caller's array; writing through it requires the parameter to be `mut`, and the argument must be a mutable variable.
 - `print(x)` writes an `i64`, `f64` or `bool` followed by a newline.
 - Execution starts at `fn main() -> i64`; the low 8 bits of its result are the exit status.
 

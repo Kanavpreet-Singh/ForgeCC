@@ -2,32 +2,24 @@
 
 Only items that build and have passing tests are marked done.
 
-## Phase 1: Foundation
+## Done
 - [x] Repository layout, CMake, CI, development container
-- [x] Language specification and design notes
-
-## Phase 2: Frontend
 - [x] Source manager and diagnostics
-- [x] Lexer
-- [x] AST and parser
+- [x] Lexer, parser with error recovery, AST
 - [x] Semantic analysis
-
-## Phase 3: IR and optimization
-- [x] IR, CFG, verifier
-- [x] SSA construction
+- [x] IR, CFG, verifier, SSA construction
 - [x] Optimization passes and `-O0/-O1/-O2` pipelines
+- [x] Instruction selection, liveness, spilling
+- [x] Linear scan and graph-colouring allocators
+- [x] Assembly emission, runtime, `forge` CLI
+- [x] End-to-end, differential and allocator tests; sanitizer runs
+- [x] Comparison against GCC and Clang
+- [x] Language, architecture and benchmark documentation
 
-## Phase 4: Backend
-- [ ] Instruction selection
-- [ ] Liveness, linear scan, spilling
-- [ ] Graph-colouring allocator
-- [ ] Assembly emission and CLI
-- [ ] End-to-end tests
-
-## Phase 8: Benchmarks and documentation
-- [ ] Comparison against GCC and Clang
-- [ ] Architecture documentation
-
-## Later milestones
+## Pending
 - [ ] Pointers
 - [ ] Structs
+- [ ] Inlining and loop optimizations
+- [ ] Coalescing in the graph-colouring allocator
+- [ ] Splitting live intervals in linear scan
+- [ ] Debug information
