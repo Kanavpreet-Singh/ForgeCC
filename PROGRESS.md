@@ -13,7 +13,7 @@ Only items that build and have passing tests are marked done.
 - [x] Semantic analysis
 
 ## Phase 3: IR and optimization
-- [ ] IR, CFG, verifier
+- [x] IR, CFG, verifier
 - [ ] SSA construction
 - [ ] Optimization passes and `-O0/-O1/-O2`
 
